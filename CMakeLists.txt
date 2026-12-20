@@ -65,7 +65,6 @@ target_sources(${PROJECT_NAME}
     PRIVATE
         drivers/peripherals/src/mcu_mapping.c
         drivers/components/src/st7066u_hw.c
-        drivers/components/src/td1208_hw.c
         drivers/components/src/trcs_hw.c
         drivers/utils/src/terminal_hw.c
         middleware/analog/src/analog.c

@@ -89,11 +89,15 @@ SIGFOX_status_t SIGFOX_init(void) {
     // Local variables.
     SIGFOX_status_t status = SIGFOX_SUCCESS;
     TD1208_status_t td1208_status = TD1208_SUCCESS;
+    LPTIM_status_t lptim_status = LPTIM_SUCCESS;
     // Init context.
     sigfox_ctx.next_transmission_time_seconds = 0;
     // Init TD1208.
     td1208_status = TD1208_init();
     TD1208_exit_error(SIGFOX_ERROR_BASE_TD1208);
+    // Wait boot time.
+    lptim_status = LPTIM_delay_milliseconds(TD1208_BOOT_DELAY_MS, LPTIM_DELAY_MODE_ACTIVE);
+    LPTIM_exit_error(SIGFOX_ERROR_BASE_LPTIM);
     // Read Sigfox EP ID.
     td1208_status = TD1208_get_sigfox_ep_id(sigfox_ctx.ep_id);
     TD1208_exit_error(SIGFOX_ERROR_BASE_TD1208);

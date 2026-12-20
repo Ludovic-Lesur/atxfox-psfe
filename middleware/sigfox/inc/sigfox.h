@@ -10,6 +10,7 @@
 
 #include "analog.h"
 #include "error.h"
+#include "lptim.h"
 #include "maths.h"
 #include "psfe_flags.h"
 #include "td1208.h"
@@ -28,7 +29,8 @@ typedef enum {
     // Low level drivers errors.
     SIGFOX_ERROR_BASE_TD1208 = ERROR_BASE_STEP,
     SIGFOX_ERROR_BASE_ANALOG = (SIGFOX_ERROR_BASE_TD1208 + TD1208_ERROR_BASE_LAST),
-    SIGFOX_ERROR_BASE_MATH = (SIGFOX_ERROR_BASE_ANALOG + ANALOG_ERROR_BASE_LAST),
+    SIGFOX_ERROR_BASE_LPTIM = (SIGFOX_ERROR_BASE_ANALOG + ANALOG_ERROR_BASE_LAST),
+    SIGFOX_ERROR_BASE_MATH = (SIGFOX_ERROR_BASE_LPTIM + LPTIM_ERROR_BASE_LAST),
     // Last base value.
     SIGFOX_ERROR_BASE_LAST = (SIGFOX_ERROR_BASE_MATH + MATH_ERROR_BASE_LAST)
 } SIGFOX_status_t;

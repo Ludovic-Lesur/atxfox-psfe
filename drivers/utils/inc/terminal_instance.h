@@ -14,6 +14,7 @@
  *******************************************************************/
 typedef enum {
     TERMINAL_INSTANCE_SERIAL = 0,
+    TERMINAL_INSTANCE_TD1208,
     TERMINAL_INSTANCE_LAST
 } TERMINAL_instance_t;
 
