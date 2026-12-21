@@ -13,6 +13,7 @@
 #include "error.h"
 #include "error_base.h"
 #include "mcu_mapping.h"
+#include "iwdg.h"
 #include "lptim.h"
 #include "lpuart.h"
 #include "nvic_priority.h"
@@ -229,6 +230,8 @@ TERMINAL_status_t TERMINAL_HW_delay_milliseconds(uint8_t instance, uint32_t dela
     LPTIM_status_t lptim_status = LPTIM_SUCCESS;
     // Unused parameter.
     UNUSED(instance);
+    // Reload watchdog.
+    IWDG_reload();
     // Perform delay.
     lptim_status = LPTIM_delay_milliseconds(delay_ms, LPTIM_DELAY_MODE_ACTIVE);
     LPTIM_exit_error(TERMINAL_ERROR_BASE_DELAY);
